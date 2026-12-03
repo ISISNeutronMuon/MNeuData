@@ -30,39 +30,37 @@ Planned data pipelines call for a message passing topology supporting topic base
 
 ## Decision Outcome
 
-Chosen option: **Redpanda**, because it provides Kafka-compatible clients and tooling while keeping the broker deployment and operations comparatively simple.
-Its resource use and throughput has already been demonstrtated to handle throughput intesive workloads.
+Chosen option: **Apache Kafka**, because it provides the API already used and understood within the facility and has been demonstrated suitable for the rest of the architecture.
+Its resource use and throughput is manageable for the workloads.
 The Community offering meets the no license cost requirement.
-Its Raft-based architecture allows it to run as a standalong service, making it easier to deploy and manage.
 
 ### Consequences
 
-* Good, because Kafka protocol compatibility lets the project use the established Kafka client ecosystem and reduces migration friction.
-* Good, because the cluster does not need a separate ZooKeeper deployment, reducing operational components.
-* Good, because throughput and resource efficiency are sufficient and higher than Apache Kafka.
-* Neutral, because Kafka API compatibility does not guarantee complete compatibility with every Kafka feature or third-party integration.
+* Good, because keeping with the Kafka protocol lets the project use the established Kafka ecosystem.
+* Good, because throughput and resource efficiency are sufficient.
+* Good, because its open source license allows use without a fee.
 
 ### Confirmation
 
-A Redpanda broker can be deployed via IaC on the target infrastructure (see [ADR 0003](./0003 Proxmos virtualization layer.md)).
+An Apache Kafka broker can be deployed via IaC on the target infrastructure (see [ADR 0003](./0003 Proxmos virtualization layer.md)).
 Broker cluster is resilient and provides the required throughput.
 Cluster is appropriately monitored using Grafana Agent (see [ADR 0007](./0007 Monitoring and alerting.md)).
 
 ## Pros and Cons of the Options
 
-### Apache Kafka
+### Apache Kafka (Chosen option)
 
 * Good, because it is a mature, widely adopted event-streaming platform with a large ecosystem of clients, connectors, and operational knowledge.
 * Good, because its Apache 2.0 license permits use without a product license fee.
 * Neutral, because it has strong compatibility and a well understood operational model.
 * Bad, because a self managed cluster may require more operational components and tuning than Redpanda and not reach the same performance.
 
-### Redpanda (Chosen option)
+### Redpanda
 
 * Good, because Kafka API compatibility provides access to Kafka clients and much of the surrounding ecosystem without requiring Kafka itself.
 * Good, because its Raft-based design avoids a separate ZooKeeper service and its C++ implementation avoids a JVM runtime, simplifying the broker deployment.
-* Good, because the self-hosted Community offering is available without a license fee for the intended use.
 * Neutral, because Kafka compatibility is not feature-for-feature identity
+* Bad, because the self-hosted Community license would prevent wide scale use within STFC.
 * Bad, because its Community license is not the same as an OSI approved open-source license.
 
 ### Apache Pulsar
