@@ -14,8 +14,13 @@ Components in a data collection pipeline in MNeuData must communicate with each 
 
 Data transferred falls into two main classes:
 
-- high throughput (sent frequently, potentially large message sizes) (e.g. detector data)
+- high throughput
 - low throughput (considered in [ADR 14](./0014 Data format for low throughput data.md))
+
+High throughput data is regarded as anything that:
+
+- requires a space efficient encoding
+- benefits from a centrally owned schema
 
 ## Decision Drivers
 

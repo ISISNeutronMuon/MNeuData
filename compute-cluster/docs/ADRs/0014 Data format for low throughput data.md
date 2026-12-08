@@ -17,6 +17,12 @@ Data transferred falls into two main classes:
 - high throughput (considered in [ADR 13](./0013 Data format for high throughput data.md))
 - low throughput (sent infrequently, variable message sizes, variable/dynamic information) (e.g. software versions/configurations, hardware information)
 
+Low throughput data is regarded as anything that:
+
+- does not have a constant shape/content
+- does not benefit or is not compatible with a centrally owned schema
+- does not require a space efficient encoding
+
 It is possible for data that can be classified as low throughput to be treated as high throughput.
 
 ## Decision Drivers
@@ -35,11 +41,12 @@ It is possible for data that can be classified as low throughput to be treated a
 
 ## Decision Outcome
 
-Chosen option: **"JSON"**, low throughput data encoded with JSON will be identified primarily by topic and contents, optionally conforming to or being generated using a [JSON Schema](https://json-schema.org).
+Chosen option: **"JSON"**, low throughput data encoded as JSON wrapped in a flatbuffer schema identifying a message as a JSON payload, the specific JSON message will be identified primarily by topic and contents, optionally conforming to or being generated using a [JSON Schema](https://json-schema.org).
 
 ### Consequences
 
 * Good, because there are many existing tools and libraries that support the selcted formats
+* Good, because all in transit messages remain flatbuffer encoded
 * Neutral, because JSON is not as efficient as other formats for low throughput data (especially data that is naturally binary e.g. images)
 
 ### Confirmation
